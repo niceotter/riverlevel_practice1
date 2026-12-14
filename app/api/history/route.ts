@@ -4,8 +4,8 @@
 
 import { NextResponse } from 'next/server';
 
-const SUPABASE_URL     = process.env.SUPABASE_URL!;
-const SUPABASE_API_KEY = process.env.SUPABASE_ANON_KEY!;
+const RIVER_API_URL = process.env.RIVER_API_URL!;
+const RIVER_API_TOKEN = process.env.RIVER_API_TOKEN!;
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -39,10 +39,9 @@ export async function GET(request: Request) {
   let offset = 0;
     
   while (true) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1${query}`, {
+    const res = await fetch(`${RIVER_API_URL}${query}`, {
       headers: {
-        'apikey': SUPABASE_API_KEY,
-        'Authorization': `Bearer ${SUPABASE_API_KEY}`,
+        'x-api-token': RIVER_API_TOKEN,
         'Range-Unit': 'items',
         'Range': `${offset}-${offset + PAGE_SIZE - 1}`,
       },
