@@ -25,52 +25,23 @@ export async function GET(request: Request) {
   // ("2026-07-01T00:00:00")을 시간대 정보 없이 보내는데,
   // observed_at은 timestamptz라서 "+09:00"을 붙여 한국시간임을 명시해야
   // DB가 UTC로 오해하지 않는다.
-  const toKstIso = (v: string | null) => (v ? `${v}+09:00` : null);
 
+  const toUtc = (v: string) =>
+    new Date(`${v}+09:00`).toISOString().replace('.000Z', 'Z');
 
-  let query = `/water_levels?site_code=eq.${encodeURIComponent(site)}&region=eq.${region}&order=recorded_at.asc`;
-  if (from) query += `&observed_at=gte.${encodeURIComponent(toKstIso(from)!)}`;
-  if (to)   query += `&observed_at=lte.${encodeURIComponent(toKstIso(to)!)}`;
+  const params = new URLSearchParams({ region, site_code: site, limit: '20000' });
+  if (from) params.set('since', toUtc(from));
+  if (to) params.set('until', toUtc(to));
 
-  // PostgREST는 기본적으로 한 번에 최대 1000건만 반환한다.
-  // Range 헤더로 페이지를 나눠서 반환 건수가 PAGE_SIZE보다 작아질 때까지 반복 조회한다.
-  const PAGE_SIZE = 1000;
-  const allData: unknown[] = [];
-  let offset = 0;
-    
-  while (true) {
-    const res = await fetch(`${RIVER_API_URL}${query}`, {
-      headers: {
-        'x-api-token': RIVER_API_TOKEN,
-        'Range-Unit': 'items',
-        'Range': `${offset}-${offset + PAGE_SIZE - 1}`,
-      },
-    });
-    
-    if (!res.ok) {
-      return NextResponse.json({ error: '조회 실패' }, { status: 500 });
-    }
-       
-    const page = await res.json();
-    allData.push(...page);
-     
-    if (page.length < PAGE_SIZE) break; // 마지막 페이지
-    offset += PAGE_SIZE;
+  const res = await fetch(`${RIVER_API_URL}/water-levels?${params}`, {
+    headers: { 'x-api-token': RIVER_API_TOKEN },
+  });
+
+  if (!res.ok) {
+    console.error('history 조회 실패', res.status);
+    return NextResponse.json({ error: '조회 실패' }, { status: 500 });
   }
-  
-  return NextResponse.json(allData);
+
+  const data: unknown[] = await res.json();
+  return NextResponse.json(data.reverse()); // 서버는 최신순, 그래프는 과거순
 }
-//     const res = await fetch(`${SUPABASE_URL}/rest/v1${query}`, {
-//     headers: {
-//       'apikey': SUPABASE_API_KEY,
-//       'Authorization': `Bearer ${SUPABASE_API_KEY}`,
-//     },
-//   });
-
-//   if (!res.ok) {
-//     return NextResponse.json({ error: '조회 실패' }, { status: 500 });
-//   }
-
-//   const data = await res.json();
-//   return NextResponse.json(data);
-// }
