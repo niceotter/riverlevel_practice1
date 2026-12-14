@@ -6,11 +6,11 @@
 
 import { NextResponse } from 'next/server';
 
-const Local_API_URL = process.env.Local_API_URL!;
-const Local_API_TOKEN = process.env.Local_API_TOKEN!;
+const LOCAL_API_URL = process.env.LOCAL_API_URL!;
+const LOCAL_API_TOKEN = process.env.LOCAL_API_TOKEN!;
 
 export async function GET() {
-  if (!Local_API_URL || !Local_API_TOKEN) {
+  if (!LOCAL_API_URL || !LOCAL_API_TOKEN) {
     return NextResponse.json(
       { error: 'Busan River API 환경변수가 설정되지 않았습니다.' },
       { status: 500 }
@@ -25,9 +25,9 @@ export async function GET() {
     const since = new Date(now - 3 * 60 * 60 * 1000).toISOString().slice(0, 19) + 'Z';
 
     const upstream = await fetch(
-      `${Local_API_URL}/water-levels?region=busan&since=${since}&limit=1000`,
+      `${LOCAL_API_URL}/water-levels?region=busan&since=${since}&limit=1000`,
       {
-        headers: { 'x-api-token': Local_API_TOKEN },
+        headers: { 'x-api-token': LOCAL_API_TOKEN },
         next: { revalidate: 300 },
       }
     );
