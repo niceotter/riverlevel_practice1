@@ -1,16 +1,16 @@
 // app/api/seoul/route.ts
 // 서울 하천 수위 API 프록시
 //
-// 서울 하천 수위 - Supabase에서 site_code별 최신 데이터만 조회해서 반환
-// 더 이상 서울 열린데이터광장 API를 직접 호출하지 않음. 실시간 수집은 /api/cron/collect가 담당
+// 서울 하천 수위 - Phone DB에서 site_code별 최신 데이터만 조회해서 반환
+// 더 이상 서울 열린데이터광장 API를 직접 호출하지 않음. 실시간 수집은 termux가 담당
 
 import { NextResponse } from 'next/server';
 
-const RIVER_API_URL = process.env.RIVER_API_URL!;
-const RIVER_API_TOKEN = process.env.RIVER_API_TOKEN!;
+const Local_API_URL = process.env.Local_API_URL!;
+const Local_API_TOKEN = process.env.Local_API_TOKEN!;
 
 export async function GET() {
-  if (!RIVER_API_URL || !RIVER_API_TOKEN) {
+  if (!Local_API_URL || !Local_API_TOKEN) {
     return NextResponse.json(
       { error: 'Seoul River API 환경변수가 설정되지 않았습니다.' },
       { status: 500 }
@@ -25,9 +25,9 @@ export async function GET() {
     const since = new Date(now - 3 * 60 * 60 * 1000).toISOString().slice(0, 19) + 'Z';
 
     const upstream = await fetch(
-      `${RIVER_API_URL}/water-levels?region=seoul&since=${since}&limit=1000`,
+      `${Local_API_URL}/water-levels?region=seoul&since=${since}&limit=1000`,
       {
-        headers: { 'x-api-token': RIVER_API_TOKEN },
+        headers: { 'x-api-token': Local_API_TOKEN },
         next: { revalidate: 300 },
       }
     );

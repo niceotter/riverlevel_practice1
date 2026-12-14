@@ -4,8 +4,8 @@
 
 import { NextResponse } from 'next/server';
 
-const RIVER_API_URL = process.env.RIVER_API_URL!;
-const RIVER_API_TOKEN = process.env.RIVER_API_TOKEN!;
+const Local_API_URL = process.env.Local_API_URL!;
+const Local_API_TOKEN = process.env.Local_API_TOKEN!;
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -33,8 +33,8 @@ export async function GET(request: Request) {
   if (from) params.set('since', toUtc(from));
   if (to) params.set('until', toUtc(to));
 
-  const res = await fetch(`${RIVER_API_URL}/water-levels?${params}`, {
-    headers: { 'x-api-token': RIVER_API_TOKEN },
+  const res = await fetch(`${Local_API_URL}/water-levels?${params}`, {
+    headers: { 'x-api-token': Local_API_TOKEN },
   });
 
   if (!res.ok) {
