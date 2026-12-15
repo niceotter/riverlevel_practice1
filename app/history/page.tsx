@@ -138,7 +138,7 @@ function LineChart({ data }: { data: WaterRecord[] }) {
 
   const W = 800;
   const H = 500;
-  const PAD = { top: 20, right: 20, bottom: 200, left: 50 };
+  const PAD = { top: 20, right: 20, bottom: 150, left: 50 };
 
   const chartW = W - PAD.left - PAD.right;
   const chartH = H - PAD.top  - PAD.bottom;
