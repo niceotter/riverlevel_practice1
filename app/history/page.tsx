@@ -138,7 +138,7 @@ function LineChart({ data }: { data: WaterRecord[] }) {
 
   const W = 800;
   const H = 400;
-  const PAD = { top: 20, right: 20, bottom: 150, left: 50 };
+  const PAD = { top: 20, right: 20, bottom: 130, left: 50 };
 
   const chartW = W - PAD.left - PAD.right;
   const chartH = H - PAD.top  - PAD.bottom;
@@ -381,7 +381,7 @@ export default function HistoryPage() {
         background: 'var(--bg-water)',
         overflow: 'auto',
         padding: '1.5rem 2rem',
-        paddingBottom: '6rem',
+        paddingBottom: '7rem',
       }}>
         <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: '#333', marginBottom: '1.0rem' }}>
           수위 이력 조회
