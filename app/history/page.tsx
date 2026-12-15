@@ -381,7 +381,7 @@ export default function HistoryPage() {
         background: 'var(--bg-water)',
         overflow: 'auto',
         padding: '1.5rem 2rem',
-        paddingBottom: '4rem',
+        paddingBottom: '6rem',
       }}>
         <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: '#333', marginBottom: '1.0rem' }}>
           수위 이력 조회
