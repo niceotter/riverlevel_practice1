@@ -207,7 +207,7 @@ function LineChart({ data }: { data: WaterRecord[] }) {
       ref={svgRef}  
 
       viewBox={`0 0 ${W} ${H}`}
-      style={{ width: '100%', height: 'auto' }}
+      style={{ width: '100%', minWidth: '800px', height: 'auto' }}
     >
       {/* 배경 그리드 */}
       {yLabels.map((v, i) => (
@@ -369,7 +369,7 @@ export default function HistoryPage() {
       display: 'grid',
       gridTemplateRows: '20vh 80vh',
       gridTemplateColumns: '20% 80%',
-      height: '140vh',
+      height: '100dvh',
       width: '100vw',
     }}>
       <Header />
@@ -381,6 +381,7 @@ export default function HistoryPage() {
         background: 'var(--bg-water)',
         overflow: 'auto',
         padding: '1.5rem 2rem',
+        paddingBottom: '4rem',
       }}>
         <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: '#333', marginBottom: '1.0rem' }}>
           수위 이력 조회
@@ -458,7 +459,7 @@ export default function HistoryPage() {
         {data.length > 0 && (
           <div style={{
             background: '#fff', borderRadius: '8px',
-            border: '1px solid #e0e0e0', padding: '1.5rem',
+            border: '1px solid #e0e0e0', padding: '1.5rem', overflowX: 'auto',
           }}>
             <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#333', marginBottom: '1rem' }}>
               {`<<${siteName}>>`} 수위 이력
