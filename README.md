@@ -69,7 +69,7 @@ Claude와 함께 한 비전공자 1인 개발입니다.
 <img width="800" alt="image" src="https://github.com/niceotter/riverlevel_practice1/blob/main/public/readme/sub%20directory.png">
 
 
-수위계의 사진도 볼수 있는데, 현재는 불광천 증산교의 사진만 제공되고 있습니다.
+수위계의 사진 및 CCTV도 볼수 있습니다. 사진을 확보한 수위계들은 아래 목록에 있습니다.
 
 <img width="800" alt="image" src="https://github.com/niceotter/riverlevel_practice1/blob/main/public/readme/sub%20directory_pop%20up.png">
 
